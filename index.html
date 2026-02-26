@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>易簡｜算卦</title>
+    <meta name="description" content="極簡算卦工具，隨機起卦，本卦與之卦展示，動爻標記與判詞。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="manifest" href="./manifest.json" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <h1 class="logo">易簡</h1>
+        <nav class="nav">
+          <button class="link" id="navHome">首頁</button>
+          <button class="link" id="navProcess">搖卦</button>
+          <button class="link" id="navResult">結果</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-home" class="view active" aria-labelledby="home-title">
+        <div class="center">
+          <h2 id="home-title" class="sr-only">首頁</h2>
+          <div class="hero">
+            <div class="hero-bagua" aria-hidden="true">
+              <div class="sector t1">乾</div>
+              <div class="sector t2">兌</div>
+              <div class="sector t3">離</div>
+              <div class="sector t4">震</div>
+              <div class="sector t5">巽</div>
+              <div class="sector t6">坎</div>
+              <div class="sector t7">艮</div>
+              <div class="sector t8">坤</div>
+              <div class="center-text">64卦<br/>卦名</div>
+            </div>
+          </div>
+          <p id="home-message" class="home-message"></p>
+          <button id="start-btn" class="btn primary">開始起卦</button>
+        </div>
+      </section>
+
+      <section id="view-process" class="view" aria-labelledby="process-title">
+        <div class="center">
+          <h2 id="process-title" class="sr-only">搖卦</h2>
+          <p id="process-message" class="process-message"></p>
+          <div class="shake-indicator">
+            <div id="shake-count">0 / 6</div>
+          </div>
+          <div class="coin-tray" aria-label="銅錢搖卦展示">
+            <div class="coin" id="coin1"><span class="face front">正</span><span class="face back">反</span></div>
+            <div class="coin" id="coin2"><span class="face front">正</span><span class="face back">反</span></div>
+            <div class="coin" id="coin3"><span class="face front">正</span><span class="face back">反</span></div>
+          </div>
+          <div id="coin-last" class="coin-last">本次銅錢：— — —</div>
+          <button id="shake-btn" class="btn">搖卦（點擊六次）</button>
+          <button id="reset-btn" class="btn ghost">重新起卦</button>
+          <div class="tip">提示：每次點擊生成一爻，共六次，自下而上。</div>
+        </div>
+      </section>
+
+      <section id="view-result" class="view" aria-labelledby="result-title">
+        <div class="center result">
+          <h2 id="result-title" class="sr-only">結果</h2>
+          <div class="result-header">
+            <div class="result-title">
+              <span id="gua-name">本卦：未知卦</span>
+              <span id="zhi-gua-name" class="zhi-gua">之卦：未知卦</span>
+            </div>
+            <div class="result-actions">
+              <button id="again-btn" class="btn ghost">重新起卦</button>
+              <button id="save-card-btn" class="btn">保存情感卡片</button>
+            </div>
+          </div>
+
+          <div class="boards">
+            <div class="board">
+              <h3 class="board-title">本卦</h3>
+              <div id="ben-gua" class="gua-lines" aria-live="polite"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="board">
+              <h3 class="board-title">之卦</h3>
+              <div id="zhi-gua" class="gua-lines" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="changing">
+            <span class="changing-title">變爻：</span>
+            <span id="changing-list">無</span>
+          </div>
+
+          <div class="coin-record">
+            <h3 class="board-title">銅錢記錄</h3>
+            <div id="coin-record-list" class="record-list"></div>
+          </div>
+
+          <div id="core-card" class="core-card">
+            <div class="core-row">
+              <div class="core-col">
+                <h4 class="emph-title" id="emotional-title">天行健，君子以自強不息。</h4>
+                <p id="gua-ci" class="gua-ci"></p>
+                <div id="yao-cis" class="yao-cis"></div>
+              </div>
+              <div class="core-col">
+                <label for="user-note" class="user-note-label">此刻有感</label>
+                <textarea id="user-note" class="user-note" rows="6" placeholder="寫下此刻的念頭…"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <div class="divider dotted"></div>
+        <small class="footnote">© 易簡｜一期·極簡原型</small>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>
+
